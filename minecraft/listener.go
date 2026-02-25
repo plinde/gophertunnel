@@ -339,8 +339,16 @@ func (listener *Listener) updatePongData() {
 	if gameMode == "" {
 		gameMode = "Survival"
 	}
+	ver := s.GameVersion
+	if ver == "" {
+		ver = protocol.CurrentVersion
+	}
+	proto := s.ProtocolVersion
+	if proto == 0 {
+		proto = protocol.CurrentProtocol
+	}
 	listener.listener.PongData([]byte(fmt.Sprintf("MCPE;%v;%v;%v;%v;%v;%v;%v;%v;%v;%v;%v;%v;",
-		s.ServerName, protocol.CurrentProtocol, protocol.CurrentVersion, s.PlayerCount, s.MaxPlayers,
+		s.ServerName, proto, ver, s.PlayerCount, s.MaxPlayers,
 		listener.listener.ID(), s.ServerSubName, gameMode, 1, listener.Addr().(*net.UDPAddr).Port, listener.Addr().(*net.UDPAddr).Port, 0,
 	)))
 }

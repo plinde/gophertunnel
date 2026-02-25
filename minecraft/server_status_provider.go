@@ -37,6 +37,10 @@ type ServerStatus struct {
 	// GameMode is the game mode displayed in the server list (e.g. "Survival", "Creative", "Adventure").
 	// If empty, defaults to "Survival" when used with a Listener.
 	GameMode string
+	// GameVersion is the game version string (e.g. "1.26.1"). If empty, protocol.CurrentVersion is used.
+	GameVersion string
+	// ProtocolVersion is the protocol version number. If 0, protocol.CurrentProtocol is used.
+	ProtocolVersion int
 }
 
 // ListenerStatusProvider is the default ServerStatusProvider of a Listener. It displays a static server name/
@@ -142,11 +146,15 @@ func ParsePongData(pong []byte) ServerStatus {
 	if len(frag) > 8 {
 		gameMode = frag[8]
 	}
+	gameVersion := frag[3]
+	protocolVer, _ := strconv.Atoi(frag[2])
 	return ServerStatus{
-		ServerName:    serverName,
-		ServerSubName: serverSubName,
-		PlayerCount:   online,
-		MaxPlayers:    max,
-		GameMode:      gameMode,
+		ServerName:      serverName,
+		ServerSubName:   serverSubName,
+		PlayerCount:     online,
+		MaxPlayers:      max,
+		GameMode:        gameMode,
+		GameVersion:     gameVersion,
+		ProtocolVersion: protocolVer,
 	}
 }
