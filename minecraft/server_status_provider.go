@@ -34,6 +34,9 @@ type ServerStatus struct {
 	// MaxPlayers is the maximum amount of players in the server. If set to 0, MaxPlayers is set to
 	// PlayerCount + 1.
 	MaxPlayers int
+	// GameMode is the game mode displayed in the server list (e.g. "Survival", "Creative", "Adventure").
+	// If empty, defaults to "Survival" when used with a Listener.
+	GameMode string
 }
 
 // ListenerStatusProvider is the default ServerStatusProvider of a Listener. It displays a static server name/
@@ -135,10 +138,15 @@ func ParsePongData(pong []byte) ServerStatus {
 	if err != nil {
 		return ServerStatus{ServerName: "Invalid max player count"}
 	}
+	var gameMode string
+	if len(frag) > 8 {
+		gameMode = frag[8]
+	}
 	return ServerStatus{
 		ServerName:    serverName,
 		ServerSubName: serverSubName,
 		PlayerCount:   online,
 		MaxPlayers:    max,
+		GameMode:      gameMode,
 	}
 }
